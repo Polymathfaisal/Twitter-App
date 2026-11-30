@@ -182,4 +182,102 @@ cd client
 npm install
 ```
 
-### Step 3: Start
+### Step 3: Start the Frontend
+
+```bash
+npm start
+```
+
+The React application will normally open at:
+
+```text
+http://localhost:3000
+```
+
+### Step 4: Configure the Blockchain Environment
+
+Open the server directory:
+
+```bash
+cd ../server
+npm install
+```
+
+Create a `.env` file inside the `server` directory.
+
+Add the following variables:
+
+```env
+ALCHEMY_SEPOLIA_URL=YOUR_ALCHEMY_SEPOLIA_URL
+ACCOUNT_PRIVATE_KEY=YOUR_WALLET_PRIVATE_KEY
+ETHERSCAN_API_KEY=YOUR_ETHERSCAN_API_KEY
+```
+
+Replace the placeholder values with your own credentials.
+
+Never upload your private key or `.env` file to GitHub.
+
+### Step 5: Compile the Smart Contract
+
+From the `server` directory, run:
+
+```bash
+npx hardhat compile
+```
+
+### Step 6: Run Smart Contract Tests
+
+```bash
+npx hardhat test
+```
+
+### Step 7: Deploy the Smart Contract
+
+After configuring the Sepolia network, run:
+
+```bash
+npx hardhat run scripts/deploy.js --network sepolia
+```
+
+After deployment, update the contract address in:
+
+```text
+client/src/config.js
+```
+
+Also make sure the contract ABI in `client/src/utils/TwitterContract.json` corresponds to the deployed contract.
+
+## What I Learned
+
+While developing this project, I learned:
+
+- How decentralized applications work.
+- How to write smart contracts using Solidity.
+- How to connect MetaMask with a React application.
+- How to interact with Ethereum using Ethers.js.
+- How to deploy smart contracts using Hardhat.
+- How to store and retrieve information from a blockchain.
+- How to implement wallet-based ownership checks.
+- How to write and execute smart contract tests.
+
+## Future Improvements
+
+Some improvements I would like to make in the future:
+
+- Add user profiles with usernames and profile pictures.
+- Implement a proper like and comment system.
+- Add follow and unfollow functionality.
+- Improve the search functionality.
+- Add image and media support for tweets.
+- Improve the user interface and overall experience.
+- Add more smart contract security checks.
+
+## Author
+
+**Mohd Faisal**
+
+GitHub: https://github.com/Polymathfaisal
+
+---
+
+This project was developed as a learning project to understand the practical implementation of blockchain technology, smart contracts, and decentralized applications using React and Ethereum.
